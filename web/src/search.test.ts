@@ -90,4 +90,11 @@ describe("matchesSearch (D26: the server's search rules)", () => {
     expect(matchesSearch(bm("Résumé", url, ["Résumé"]), "e")).toBe(false);
     expect(matchesSearch(bm("Résumé", url), "é")).toBe(true);
   });
+
+  it("F-1 / D21: matches a term that only appears in the URL fragment", () => {
+    // The server matches the full url as stored, including `#...` (search D21), so the client must too.
+    expect(matchesSearch(bm("Notes", "https://x.com/page#intro"), "intro")).toBe(true);
+    expect(matchesSearch(bm("Notes", "https://x.com/page#intro"), "page#intro")).toBe(true);
+    expect(matchesSearch(bm("Notes", "https://x.com/page#intro"), "nope")).toBe(false);
+  });
 });
